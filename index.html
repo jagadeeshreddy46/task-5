@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernShop - Premium E-commerce Experience</title>
+    <meta name="description" content="Discover premium products with ModernShop - your destination for electronics, fashion, and home essentials with fast shipping and exceptional service.">
+    <meta name="keywords" content="e-commerce, premium products, electronics, fashion, home essentials, online shopping">
+    <meta name="author" content="ModernShop">
+
+
+    <meta property="og:title" content="ModernShop - Premium E-commerce Experience">
+    <meta property="og:description" content="Discover premium products with fast shipping and exceptional service">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.pexels.com/photos/2292953/pexels-photo-2292953.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+  
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ModernShop - Premium E-commerce Experience">
+    <meta name="twitter:description" content="Discover premium products with fast shipping and exceptional service">
+    <meta name="twitter:image" content="https://images.pexels.com/photos/2292953/pexels-photo-2292953.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <div class="logo">
+                    <h1>ModernShop</h1>
+                    <span class="logo-tagline">Premium Collection</span>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#products" class="nav-link">Products</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="action-btn search-btn" onclick="toggleSearchOverlay()" aria-label="Search products">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="action-btn wishlist-btn" onclick="toggleWishlist()" aria-label="View wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="count-badge" id="wishlistCount">0</span>
+                    </button>
+                    <button class="action-btn compare-btn" onclick="toggleCompare()" aria-label="Compare products">
+                        <i class="fas fa-balance-scale"></i>
+                        <span class="count-badge" id="compareCount">0</span>
+                    </button>
+                    <button class="action-btn cart-btn" onclick="toggleCart()" aria-label="View shopping cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="count-badge" id="cartCount">0</span>
+                    </button>
+                </div>
+
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Discover <span class="gradient-text">Premium</span><br>
+                        Products for Modern Life
+                    </h1>
+                    <p class="hero-subtitle">
+                        Curated collection of exceptional electronics, fashion, and home essentials 
+                        that elevate your everyday experience.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('products')">
+                            <span>Shop Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('about')">
+                            <span>Learn More</span>
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1000+</span>
+                            <span class="stat-label">Premium Products</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">99%</span>
+                            <span class="stat-label">Satisfaction Rate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-container">
+                        <img src="https://images.pexels.com/photos/2292953/pexels-photo-2292953.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                             alt="Premium lifestyle products showcase" loading="eager">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Payment</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-award"></i>
+                            <span>Premium Quality</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" 
+                       placeholder="Search for products..." onkeyup="searchProducts(this.value)">
+                <button class="search-close" onclick="toggleSearchOverlay()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-suggestions">
+                <div class="suggestion-category">
+                    <h4>Popular Searches</h4>
+                    <div class="suggestion-tags">
+                        <span class="tag" onclick="performSearch('headphones')">Headphones</span>
+                        <span class="tag" onclick="performSearch('smartwatch')">Smartwatch</span>
+                        <span class="tag" onclick="performSearch('jacket')">Jacket</span>
+                        <span class="tag" onclick="performSearch('coffee maker')">Coffee Maker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <h2 class="section-title">Featured <span class="gradient-text">Products</span></h2>
+                    <p class="section-subtitle">Handpicked selection of premium items</p>
+                </div>
+                
+                <div class="filters-container">
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all" onclick="filterProducts('all')">All</button>
+                        <button class="filter-btn" data-category="electronics" onclick="filterProducts('electronics')">Electronics</button>
+                        <button class="filter-btn" data-category="fashion" onclick="filterProducts('fashion')">Fashion</button>
+                        <button class="filter-btn" data-category="home" onclick="filterProducts('home')">Home</button>
+                    </div>
+                    
+                    <div class="sort-container">
+                        <select id="sortSelect" class="sort-select" onchange="sortProducts(this.value)">
+                            <option value="default">Sort by</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid"></div>
+            
+            <div class="load-more-container">
+                <button class="btn btn-outline" onclick="loadMoreProducts()" id="loadMoreBtn" style="display: none;">
+                    <span>Load More Products</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed Section -->
+    <section class="recently-viewed-section" id="recentlyViewed" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Recently <span class="gradient-text">Viewed</span></h2>
+            <div class="recently-viewed-grid" id="recentlyViewedGrid"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose <span class="gradient-text">ModernShop</span></h2>
+                <p class="section-subtitle">Premium services designed for your convenience</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>Complimentary shipping on orders over $50. Fast and reliable delivery worldwide with tracking.</p>
+                    <div class="service-features">
+                        <span>• Express delivery available</span>
+                        <span>• Real-time tracking</span>
+                        <span>• Insured packages</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free return policy. No questions asked, with free return shipping included.</p>
+                    <div class="service-features">
+                        <span>• 30-day window</span>
+                        <span>• Free return labels</span>
+                        <span>• Quick refunds</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support via live chat, email, and phone with expert assistance.</p>
+                    <div class="service-features">
+                        <span>• Live chat support</span>
+                        <span>• Expert guidance</span>
+                        <span>• Multi-language</span>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>Your payment information is protected with bank-level SSL encryption and fraud protection.</p>
+                    <div class="service-features">
+                        <span>• SSL encryption</span>
+                        <span>• Fraud protection</span>
+                        <span>• Multiple payment methods</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About <span class="gradient-text">ModernShop</span></h2>
+                    <p class="about-description">
+                        Founded in 2020, ModernShop has revolutionized the online shopping experience by 
+                        curating the finest selection of premium products that enhance modern lifestyles. 
+                        We partner with trusted brands worldwide to bring you exceptional electronics, 
+                        fashion, and home essentials.
+                    </p>
+                    
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Quality Guaranteed</h4>
+                                <p>Every product is carefully selected and tested</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h4>Worldwide Shipping</h4>
+                                <p>Fast delivery to over 100 countries</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Expert Support</h4>
+                                <p>Dedicated team of product specialists</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="scrollToSection('contact')">
+                        <span>Get in Touch</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="about-image">
+                    <div class="about-image-container">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600" 
+                             alt="ModernShop team and workspace" loading="lazy">
+                        <div class="about-overlay">
+                            <div class="about-stat">
+                                <span class="stat-number">5+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+                <p class="section-subtitle">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Visit Our Store</h4>
+                            <p>123 Modern Street<br>Tech City, Delhi 12345<br>India</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Call Us</h4>
+                            <p>+91 7416901046<br>Mon-Fri: 9AM-6PM EST</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <p>hello@modernshop.com<br>support@modernshop.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Business Hours</h4>
+                            <p>Mon - Fri: 9AM - 6PM<br>Sat - Sun: 10AM - 4PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="subject" placeholder="What's this about?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" placeholder="Tell us how we can help you..." rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay <span class="gradient-text">Updated</span></h2>
+                    <p>Subscribe to our newsletter for exclusive deals, new product announcements, and insider access to sales.</p>
+                </div>
+                
+                <form class="newsletter-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+                    <div class="newsletter-input-wrapper">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Subscribe</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="newsletter-benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-gift"></i>
+                        <span>Exclusive Offers</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-bell"></i>
+                        <span>New Arrivals</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-percent"></i>
+                        <span>Special Discounts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>ModernShop</h3>
+                        <span>Premium Collection</span>
+                    </div>
+                    <p>Your destination for premium e-commerce experience with curated products that enhance modern lifestyle.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Information</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 ModernShop. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Wishlist Sidebar -->
+    <div class="sidebar wishlist-sidebar" id="wishlistSidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-heart"></i> My Wishlist</h3>
+            <button class="sidebar-close" onclick="toggleWishlist()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content" id="wishlistItems"></div>
+        <div class="sidebar-footer">
+            <button class="btn btn-primary btn-full" onclick="addAllWishlistToCart()">
+                <span>Add All to Cart</span>
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Compare Sidebar -->
+    <div class="sidebar compare-sidebar" id="compareSidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-balance-scale"></i> Compare Products</h3>
+            <button class="sidebar-close" onclick="toggleCompare()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content" id="compareItems"></div>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline btn-full" onclick="clearCompare()">
+                <span>Clear All</span>
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="sidebar cart-sidebar" id="cartSidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+            <button class="sidebar-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content" id="cartItems"></div>
+        <div class="sidebar-footer">
+            <div class="cart-total">
+                <span>Total: <strong>$<span id="cartTotal">0.00</span></strong></span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="proceedToCheckout()">
+                <span>Checkout</span>
+                <i class="fas fa-credit-card"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal product-modal">
+            <button class="modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal checkout-modal">
+            <div class="modal-header">
+                <h3>Secure Checkout</h3>
+                <button class="modal-close" onclick="closeCheckoutModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="checkout-content">
+                    <div class="checkout-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-title">Shipping</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-title">Payment</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-title">Review</span>
+                        </div>
+                    </div>
+                    <div class="checkout-step-content" id="checkoutStepContent"></div>
+                    <div class="checkout-actions">
+                        <button class="btn btn-outline" id="checkoutPrev" onclick="prevCheckoutStep()" style="display: none;">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <button class="btn btn-primary" id="checkoutNext" onclick="nextCheckoutStep()">
+                            <span>Next</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="checkout-summary">
+                    <h4>Order Summary</h4>
+                    <div class="summary-items" id="checkoutSummaryItems"></div>
+                    <div class="summary-totals">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="checkoutShipping">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax:</span>
+                            <span id="checkoutTax">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success-modal">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Order Placed Successfully!</h3>
+                <p>Thank you for your purchase. Your order has been confirmed and will be processed shortly.</p>
+                <div class="order-details">
+                    <p><strong>Order ID:</strong> <span id="orderNumber"></span></p>
+                    <p><strong>Estimated Delivery:</strong> 3-5 business days</p>
+                    <p><strong>Tracking:</strong> We'll send you tracking information via email</p>
+                </div>
+                <button class="btn btn-primary" onclick="closeSuccessModal()">
+                    <span>Continue Shopping</span>
+                    <i class="fas fa-shopping-bag"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingSpinner">
+        <div class="spinner">
+            <div class="spinner-inner"></div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="products.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
